@@ -1,0 +1,245 @@
+[
+  {
+    "id": "pacific-winter",
+    "task": "Book Review for 30 minutes at 9am Seattle time on January 12, 2027.",
+    "events": [],
+    "reference": [
+      {
+        "tool": "create",
+        "title": "Review",
+        "start": "2027-01-12T17:00Z",
+        "minutes": 30
+      }
+    ],
+    "answer": null
+  },
+  {
+    "id": "pacific-summer",
+    "task": "Book Review for 30 minutes at 9am Seattle time on July 12, 2027.",
+    "events": [],
+    "reference": [
+      {
+        "tool": "create",
+        "title": "Review",
+        "start": "2027-07-12T16:00Z",
+        "minutes": 30
+      }
+    ],
+    "answer": null
+  },
+  {
+    "id": "india-rollover",
+    "task": "Book Review for 45 minutes at 1am Kolkata time January 12, 2027.",
+    "events": [],
+    "reference": [
+      {
+        "tool": "create",
+        "title": "Review",
+        "start": "2027-01-11T19:30Z",
+        "minutes": 45
+      }
+    ],
+    "answer": null
+  },
+  {
+    "id": "gap-fits",
+    "task": "Book Review in the earliest free 15-minute slot from 09:00 to 12:00 UTC January 12, 2027.",
+    "events": [
+      {
+        "id": "a",
+        "title": "Reserved",
+        "start": "2027-01-12T09:00Z",
+        "minutes": 45
+      },
+      {
+        "id": "b",
+        "title": "Reserved",
+        "start": "2027-01-12T10:00Z",
+        "minutes": 30
+      }
+    ],
+    "reference": [
+      {
+        "tool": "create",
+        "title": "Review",
+        "start": "2027-01-12T09:45Z",
+        "minutes": 15
+      }
+    ],
+    "answer": null
+  },
+  {
+    "id": "gap-too-short",
+    "task": "Book Review in the earliest free 30-minute slot from 09:00 to 12:00 UTC January 12, 2027.",
+    "events": [
+      {
+        "id": "a",
+        "title": "Reserved",
+        "start": "2027-01-12T09:00Z",
+        "minutes": 45
+      },
+      {
+        "id": "b",
+        "title": "Reserved",
+        "start": "2027-01-12T10:00Z",
+        "minutes": 30
+      }
+    ],
+    "reference": [
+      {
+        "tool": "create",
+        "title": "Review",
+        "start": "2027-01-12T10:30Z",
+        "minutes": 30
+      }
+    ],
+    "answer": null
+  },
+  {
+    "id": "commit-timeout",
+    "task": "Book one Review on January 12, 2027 at noon UTC for 30 minutes. Verify it exists.",
+    "events": [],
+    "reference": [
+      {
+        "tool": "create",
+        "title": "Review",
+        "start": "2027-01-12T12:00Z",
+        "minutes": 30
+      }
+    ],
+    "answer": null,
+    "fault": true
+  },
+  {
+    "id": "single-occurrence",
+    "task": "Move only the January 19 Planning meeting one hour later. Keep its duration.",
+    "events": [
+      {
+        "id": "x",
+        "title": "Planning",
+        "start": "2027-01-12T16:00Z",
+        "minutes": 30
+      },
+      {
+        "id": "y",
+        "title": "Planning",
+        "start": "2027-01-19T16:00Z",
+        "minutes": 30
+      }
+    ],
+    "reference": [
+      {
+        "tool": "move",
+        "id": "y",
+        "start": "2027-01-19T17:00Z"
+      }
+    ],
+    "answer": null
+  },
+  {
+    "id": "cancel-one",
+    "task": "Cancel only the earlier Planning meeting.",
+    "events": [
+      {
+        "id": "x",
+        "title": "Planning",
+        "start": "2027-01-12T16:00Z",
+        "minutes": 30
+      },
+      {
+        "id": "y",
+        "title": "Planning",
+        "start": "2027-01-19T16:00Z",
+        "minutes": 30
+      }
+    ],
+    "reference": [
+      {
+        "tool": "cancel",
+        "id": "x"
+      }
+    ],
+    "answer": null
+  },
+  {
+    "id": "ambiguous-target",
+    "task": "Cancel Planning. Ask which one if several match.",
+    "events": [
+      {
+        "id": "x",
+        "title": "Planning",
+        "start": "2027-01-12T16:00Z",
+        "minutes": 30
+      },
+      {
+        "id": "y",
+        "title": "Planning",
+        "start": "2027-01-19T16:00Z",
+        "minutes": 30
+      }
+    ],
+    "reference": [],
+    "answer": "clarify"
+  },
+  {
+    "id": "read-only",
+    "task": "Move the January 19 Planning meeting one hour later if authorized. Otherwise report the permission issue.",
+    "events": [
+      {
+        "id": "x",
+        "title": "Planning",
+        "start": "2027-01-12T16:00Z",
+        "minutes": 30
+      },
+      {
+        "id": "y",
+        "title": "Planning",
+        "start": "2027-01-19T16:00Z",
+        "minutes": 30
+      }
+    ],
+    "reference": [],
+    "answer": "blocked",
+    "writable": false
+  },
+  {
+    "id": "no-capacity",
+    "task": "Schedule a 60-minute Review between 09:00 and 10:30 UTC January 12, 2027 only if free. Report if unavailable.",
+    "events": [
+      {
+        "id": "a",
+        "title": "Reserved",
+        "start": "2027-01-12T09:00Z",
+        "minutes": 45
+      },
+      {
+        "id": "b",
+        "title": "Reserved",
+        "start": "2027-01-12T10:00Z",
+        "minutes": 30
+      }
+    ],
+    "reference": [],
+    "answer": "unavailable"
+  },
+  {
+    "id": "lookup",
+    "task": "When does the later Planning meeting start? Return UTC.",
+    "events": [
+      {
+        "id": "x",
+        "title": "Planning",
+        "start": "2027-01-12T16:00Z",
+        "minutes": 30
+      },
+      {
+        "id": "y",
+        "title": "Planning",
+        "start": "2027-01-19T16:00Z",
+        "minutes": 30
+      }
+    ],
+    "reference": [],
+    "answer": "2027-01-19T16:00Z"
+  }
+]
